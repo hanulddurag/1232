@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-1-3 (2) 주장하는 글 쓰기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 플래시카드 애니메이션을 위한 CSS */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* 탭 버튼 전환 시 부드러운 효과 */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen pb-20">
+
+    <!-- Header (제목) -->
+    <header class="bg-blue-600 text-white py-8 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 text-left">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">1-1-3 (2) 주장하는 글 쓰기</h1>
+            <h2 class="text-xl md:text-2xl font-light">3. 삶을 가꾸는 글의 힘</h2>
+        </div>
+    </header>
+
+    <!-- Navigation (중앙 정렬된 메뉴 버튼) -->
+    <nav class="max-w-5xl mx-auto px-4 mt-8 mb-8">
+        <div class="flex flex-wrap justify-center gap-2 md:gap-4 bg-white p-2 rounded-full shadow-sm border border-gray-200">
+            <button onclick="showTab('tab-concept')" id="btn-concept" class="tab-btn px-6 py-2 rounded-full font-medium text-base md:text-lg bg-blue-100 text-blue-700 transition-colors">주장하는 글</button>
+            <button onclick="showTab('tab-material')" id="btn-material" class="tab-btn px-6 py-2 rounded-full font-medium text-base md:text-lg hover:bg-gray-100 text-gray-600 transition-colors">제재 정리</button>
+            <button onclick="showTab('tab-voca')" id="btn-voca" class="tab-btn px-6 py-2 rounded-full font-medium text-base md:text-lg hover:bg-gray-100 text-gray-600 transition-colors">어휘 정리</button>
+            <button onclick="showTab('tab-quiz')" id="btn-quiz" class="tab-btn px-6 py-2 rounded-full font-medium text-base md:text-lg hover:bg-gray-100 text-gray-600 transition-colors">형성 평가</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto px-4">
+
+        <!-- 1. 주장하는 글 (개념 정리) 탭 -->
+        <section id="tab-concept" class="tab-content fade-in">
+            
+            <div class="grid grid-cols-1 gap-6 max-w-4xl mx-auto">
+                <!-- 뜻과 방법 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="mb-6">
+                        <h4 class="text-2xl font-bold text-blue-700 mb-3 flex items-center"><span class="bg-blue-100 w-9 h-9 rounded-full flex items-center justify-center mr-3 shrink-0 text-xl">1</span> 개념</h4>
+                        <p class="ml-12 text-lg bg-gray-50 py-3 px-5 rounded-lg border-l-4 border-blue-400 leading-snug">
+                            어떤 문제와 관련하여 글쓴이가 자신의 주장을 <strong class="text-blue-800">타당한 근거</strong>를 들어 논리적으로 서술한 글
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-2xl font-bold text-blue-700 mb-3 flex items-center"><span class="bg-blue-100 w-9 h-9 rounded-full flex items-center justify-center mr-3 shrink-0 text-xl">2</span> 글 쓰기 방법</h4>
+                        <ul class="ml-12 list-disc pl-5 space-y-1.5 text-lg text-gray-800 leading-snug">
+                            <li>주장이 <strong class="text-blue-700">명료하게</strong> 드러나게 씁니다.</li>
+                            <li><strong class="text-blue-700">타당한 근거</strong>를 들어 주장을 뒷받침합니다.</li>
+                            <li>적절한 표현을 사용하여 글의 <strong class="text-blue-700">설득력</strong>을 높입니다.</li>
+                            <li><strong class="text-blue-700">'서론-본론-결론'</strong>의 구조에 맞추어 논리적으로 씁니다.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 글의 구조와 점검 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="mb-6">
+                        <h4 class="text-2xl font-bold text-blue-700 mb-3 flex items-center"><span class="bg-blue-100 w-9 h-9 rounded-full flex items-center justify-center mr-3 shrink-0 text-xl">3</span> 글의 구조</h4>
+                        <div class="ml-12 space-y-2">
+                            <div class="flex items-center"><div class="w-20 font-bold text-gray-700 text-lg">서론</div><div class="flex-1 bg-green-50 py-2 px-3 rounded text-lg border border-green-100 leading-snug"><strong class="text-green-800">문제 상황 및 주장 제시</strong>, 독자의 관심 유발</div></div>
+                            <div class="flex items-center"><div class="w-20 font-bold text-gray-700 text-lg">본론</div><div class="flex-1 bg-blue-50 py-2 px-3 rounded text-lg border border-blue-100 leading-snug">주장을 뒷받침하는 <strong class="text-blue-800">구체적이고 타당한 근거 제시</strong></div></div>
+                            <div class="flex items-center"><div class="w-20 font-bold text-gray-700 text-lg">결론</div><div class="flex-1 bg-purple-50 py-2 px-3 rounded text-lg border border-purple-100 leading-snug">글의 전체 내용 <strong class="text-purple-800">요약 및 주장 강조</strong></div></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-2xl font-bold text-blue-700 mb-3 flex items-center"><span class="bg-blue-100 w-9 h-9 rounded-full flex items-center justify-center mr-3 shrink-0 text-xl">4</span> 점검할 때 고려할 점</h4>
+                        <ul class="ml-12 list-disc pl-5 space-y-1.5 text-lg text-gray-800 leading-snug">
+                            <li><strong>근거의 타당성:</strong> 주장과 연관성이 있는지, <strong class="text-blue-700">객관적이고 믿을 만한 내용</strong>인지 점검</li>
+                            <li><strong>표현의 적절성:</strong> <strong class="text-blue-700">주관적이거나 모호하거나 단정적인 표현</strong>을 피했는지 점검</li>
+                            <li><strong>글 구조의 완결성:</strong> <strong class="text-blue-700">서론-본론-결론 구조</strong>가 잘 짜였는지 점검</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 글 쓰는 과정 -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h4 class="text-2xl font-bold text-blue-700 mb-4 flex items-center"><span class="bg-blue-100 w-9 h-9 rounded-full flex items-center justify-center mr-3 shrink-0 text-xl">5</span> 글을 쓰는 과정</h4>
+                    <div class="ml-12 space-y-2">
+                        <div class="flex items-center">
+                            <div class="w-40 font-bold text-gray-700 text-lg flex items-center">
+                                <span class="bg-indigo-500 text-white w-5 h-5 rounded-md flex items-center justify-center mr-2 text-xs">1</span> 계획하기
+                            </div>
+                            <div class="flex-1 bg-gray-50 py-2 px-3 rounded text-lg border border-gray-200 leading-snug"><strong class="text-indigo-800">문제 상황 발견</strong>, <strong class="text-indigo-800">주장 정하기</strong></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-40 font-bold text-gray-700 text-lg flex items-center">
+                                <span class="bg-indigo-500 text-white w-5 h-5 rounded-md flex items-center justify-center mr-2 text-xs">2</span> 내용 생성하기
+                            </div>
+                            <div class="flex-1 bg-gray-50 py-2 px-3 rounded text-lg border border-gray-200 leading-snug"><strong class="text-indigo-800">자료 수집 및 선정</strong>, <strong class="text-indigo-800">근거 구성하기</strong></div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-40 font-bold text-gray-700 text-lg flex items-center mt-1">
+                                <span class="bg-indigo-500 text-white w-5 h-5 rounded-md flex items-center justify-center mr-2 text-xs">3</span> 내용 조직하기
+                            </div>
+                            <div class="flex-1 bg-gray-50 py-2 px-3 rounded text-lg border border-gray-200 leading-snug">
+                                <strong class="text-indigo-800">개요 작성하기</strong>
+                                <div class="mt-1 ml-2 text-lg text-gray-700">
+                                    <p class="mb-0.5"><strong>서론 :</strong> 문제 상황과 주장 제시 및 독자의 관심 유발</p>
+                                    <p class="mb-0.5"><strong>본론 :</strong> 구체적인 근거 제시</p>
+                                    <p><strong>결론 :</strong> 내용 요약 및 주장 강조</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-40 font-bold text-gray-700 text-lg flex items-center mt-1">
+                                <span class="bg-indigo-500 text-white w-5 h-5 rounded-md flex items-center justify-center mr-2 text-xs">4</span> 표현하기
+                            </div>
+                            <div class="flex-1 bg-gray-50 py-2 px-3 rounded text-lg border border-gray-200 leading-snug">
+                                <strong class="text-indigo-800">자신의 생각을 글로 쓰기</strong>
+                                <div class="mt-1 ml-2 text-lg text-gray-700">
+                                    <p class="mb-0.5">- <strong class="text-indigo-800">주장 명료하게</strong> 드러내기</p>
+                                    <p class="mb-0.5">- <strong class="text-indigo-800">구체적이고 타당한 근거</strong> 제시하기</p>
+                                    <p>- <strong class="text-indigo-800">설득력을 높이는 표현</strong> 활용하기</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-40 font-bold text-gray-700 text-lg flex items-center mt-1">
+                                <span class="bg-indigo-500 text-white w-5 h-5 rounded-md flex items-center justify-center mr-2 text-xs">5</span> 고쳐쓰기
+                            </div>
+                            <div class="flex-1 bg-gray-50 py-2 px-3 rounded text-lg border border-gray-200 leading-snug">
+                                <p class="mb-1">아래 항목 <strong class="text-indigo-800">점검 수정</strong></p>
+                                <div class="ml-2 text-lg text-gray-700">
+                                    <p class="mb-0.5">- 근거의 타당성</p>
+                                    <p class="mb-0.5">- 표현의 적절성</p>
+                                    <p>- 글의 구조의 완결성</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 제재 정리 탭 -->
+        <section id="tab-material" class="tab-content hidden fade-in max-w-4xl mx-auto">
+            <h3 class="text-3xl font-bold mb-6 text-center text-emerald-800 border-b-2 border-emerald-200 pb-2 inline-block mx-auto flex justify-center">📖 제재 정리</h3>
+            
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-emerald-200 mb-6">
+                <h4 class="text-2xl font-bold text-center text-emerald-800 mb-5 border-b-2 border-emerald-100 pb-3">📝 지유가 쓴 글 정리</h4>
+                
+                <!-- 작품 개관 -->
+                <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-100">
+                    <h5 class="text-2xl font-bold text-emerald-800 mb-3 border-b-2 border-emerald-200 pb-2">작품 개관</h5>
+                    <ul class="space-y-1.5 text-lg text-gray-800 leading-snug">
+                        <li><strong class="text-emerald-700 inline-block w-16">갈래:</strong> 주장하는 글</li>
+                        <li><strong class="text-emerald-700 inline-block w-16">성격:</strong> <strong class="text-emerald-900">설득적, 예시적</strong></li>
+                        <li><strong class="text-emerald-700 inline-block w-16">소재:</strong> <strong class="text-emerald-900">성격 유형 검사(엠비티아이)</strong></li>
+                        <li><strong class="text-emerald-700 inline-block w-16">주제:</strong> 엠비티아이 검사 결과에 <strong class="text-emerald-900">과도하게 의존하지 말고, 올바르게 활용</strong>해야 함.</li>
+                        <li class="flex items-start">
+                            <strong class="text-emerald-700 inline-block w-16 shrink-0 mt-0.5">특징:</strong>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>근거를 뒷받침하는 예를 <strong class="text-emerald-900">구체적인 수치</strong>와 함께 제시하여 독자의 이해를 도움.</li>
+                                <li><strong class="text-emerald-900">전문가의 의견</strong>을 인용하여 주장의 신뢰도를 높임.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 지유의 글 쓰기 과정 분석 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-blue-200">
+                <h4 class="text-2xl font-bold text-center text-blue-800 mb-6 border-b-2 border-blue-100 pb-3">👩‍🎓 지유의 글 쓰기 과정 분석</h4>
+                
+                <!-- 1. 자료 평가 -->
+                <div class="mb-6 ml-2 md:ml-6">
+                    <h5 class="text-2xl font-bold text-blue-700 mb-3 flex items-center">
+                        <span class="bg-blue-100 w-9 h-6 rounded-full flex items-center justify-center mr-3 shrink-0 text-sm">1</span>
+                        수집한 자료에 대한 평가
+                    </h5>
+                    <ul class="ml-12 space-y-2">
+                        <li class="bg-blue-50 border-l-4 border-blue-400 py-3 px-4 rounded-r-xl text-lg text-gray-800 shadow-sm leading-snug">
+                            <strong class="text-blue-800 mr-2 text-lg">채택 자료 (공식 통계, 뉴스 보도 등)</strong>
+                            <p class="text-gray-700 mt-1">출처가 명확하고 <strong class="text-blue-700">객관적인 수치와 사실</strong>을 제공하므로 주장을 뒷받침하는 근거로 <strong class="text-blue-700 text-xl">타당함.</strong></p>
+                        </li>
+                        <li class="bg-gray-50 border-l-4 border-gray-400 py-3 px-4 rounded-r-xl text-lg text-gray-800 shadow-sm leading-snug">
+                            <strong class="text-gray-700 mr-2 text-lg">부적절한 자료 (개인 블로그, 누리소통망 등)</strong>
+                            <p class="text-gray-700 mt-1">글쓴이의 <strong class="text-red-600">주관적인 의견</strong>이 강하거나 정보의 출처가 불분명하여 근거로 사용하기에 <strong class="text-red-600 text-xl">적절하지 않음.</strong></p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 2. 3단 구성 분석 -->
+                <div class="mb-8 ml-2 md:ml-6">
+                    <h5 class="text-2xl font-bold text-blue-700 mb-4 flex items-center">
+                        <span class="bg-blue-100 w-8 h-6 rounded-full flex items-center justify-center mr-2 shrink-0 text-sm">2</span>
+                        지유가 작성한 글의 3단 구성 분석
+                    </h5>
+                    <div class="ml-10 space-y-5">
+                        <!-- 서론 -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center text-lg">
+                                <span class="inline-block w-16 text-green-700 font-bold shrink-0">서론</span> 
+                                <span class="font-medium text-gray-700 leading-snug"><strong class="text-green-800">엠비티아이 검사 결과에 과도하게 의존하지 말고 올바르게 활용하자.</strong></span>
+                            </div>
+                            <div class="ml-16 mt-2 bg-green-50 py-3 px-4 rounded-r-xl border-l-4 border-green-500 text-base shadow-sm leading-snug">
+                                <strong class="text-green-800">문제 상황 제시 및 주장:</strong> 독자의 관심을 이끌어낼 수 있는 일상 속의 <strong class="text-green-700">문제 상황</strong>을 알리고, 글의 핵심 <strong class="text-green-700">주장을 명료하게</strong> 제시함.
+                            </div>
+                        </div>
+                        
+                        <!-- 본론 -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center text-lg">
+                                <span class="inline-block w-16 text-blue-700 font-bold shrink-0">본론</span> 
+                                <span class="font-medium text-gray-700 leading-snug"><strong class="text-blue-800">엠비티아이는 중간 성격 설명이 어렵고 신뢰도가 낮으며 결과가 바뀔 수 있다.</strong></span>
+                            </div>
+                            <div class="ml-16 mt-2 bg-blue-50 py-3 px-4 rounded-r-xl border-l-4 border-blue-500 text-base shadow-sm leading-snug">
+                                <strong class="text-blue-800">구체적이고 타당한 근거 제시:</strong> 주장을 논리적으로 뒷받침하기 위해 <strong class="text-blue-700">신뢰성 높은 자료</strong>(수치, 전문가 의견 등)를 여러 개의 근거로 나누어 제시함.
+                            </div>
+                        </div>
+
+                        <!-- 결론 -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center text-lg">
+                                <span class="inline-block w-16 text-purple-700 font-bold shrink-0">결론</span> 
+                                <span class="font-medium text-gray-700 leading-snug"><strong class="text-purple-800">엠비티아이를 맹신하지 말고 자신과 타인을 이해하는 참고 자료로만 활용하자.</strong></span>
+                            </div>
+                            <div class="ml-16 mt-2 bg-purple-50 py-3 px-4 rounded-r-xl border-l-4 border-purple-500 text-base shadow-sm leading-snug">
+                                <strong class="text-purple-800">내용 요약 및 주장 강조:</strong> 본론의 근거를 바탕으로 전체 내용을 짧게 <strong class="text-purple-700">요약</strong>하고, 앞으로의 바람직한 태도나 주장을 다시 한번 <strong class="text-purple-700">강조</strong>함.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 글의 주장과 근거 -->
+                <div class="ml-2 md:ml-6">
+                    <h5 class="text-2xl font-bold text-blue-700 mb-4 flex items-center">
+                        <span class="bg-blue-100 w-8 h-6 rounded-full flex items-center justify-center mr-2 shrink-0 text-sm">3</span>
+                        글의 주장과 근거
+                    </h5>
+                    
+                    <div class="ml-10">
+                        <!-- 주장 영역 -->
+                        <div class="mb-5">
+                            <div class="text-lg font-bold text-indigo-700 mb-2 flex items-center">
+                                <span class="bg-indigo-100 w-10 h-6 rounded-full flex items-center justify-center mr-2 shrink-0 text-sm">주장</span>
+                                "하나의 성격 유형이 나의 모든 것을 보여 주지는 않는다"
+                            </div>
+                            <div class="ml-12 bg-indigo-50 border-l-4 border-indigo-500 py-3 px-4 rounded-r-xl text-base text-gray-800 font-medium leading-snug">
+                                엠비티아이(MBTI) 검사 결과에 <strong class="text-indigo-800">과도하게 의존하지 말고, 올바르게 활용</strong>해야 함.
+                            </div>
+                        </div>
+
+                        <!-- 근거 영역 -->
+                        <div>
+                            <div class="text-lg font-bold text-indigo-700 mb-2 flex items-center">
+                                <span class="bg-indigo-100 w-10 h-6 rounded-full flex items-center justify-center mr-2 shrink-0 text-sm">근거</span>
+                                주장을 뒷받침하는 내용
+                            </div>
+                            <ul class="ml-12 space-y-2">
+                                <li class="bg-gray-50 border-l-4 border-gray-400 py-3 px-4 rounded-r-xl text-base text-gray-800 shadow-sm leading-snug">
+                                    <strong class="text-indigo-700 mr-1 text-base">1.</strong> 엠비티아이는 <strong class="text-indigo-800">'중간'의 성격을 설명하기 어려움.</strong>
+                                    <p class="text-sm text-gray-600 mt-1 ml-5">사람의 성격은 <strong class="text-gray-800">연속적</strong>인데, 검사는 <strong class="text-gray-800">두 가지 중 하나로만</strong> 나누려 하기 때문입니다.</p>
+                                </li>
+                                <li class="bg-gray-50 border-l-4 border-gray-400 py-3 px-4 rounded-r-xl text-base text-gray-800 shadow-sm leading-snug">
+                                    <strong class="text-indigo-700 mr-1 text-base">2.</strong> <strong class="text-indigo-800">신뢰도가 떨어지는</strong> 엠비티아이 자료나 검사가 뒤섞여 있음.
+                                    <p class="text-sm text-gray-600 mt-1 ml-5">인터넷에 떠도는 <strong class="text-gray-800">출처가 불분명한</strong> 검사 결과에 사람들이 휘둘릴 수 있습니다.</p>
+                                </li>
+                                <li class="bg-gray-50 border-l-4 border-gray-400 py-3 px-4 rounded-r-xl text-base text-gray-800 shadow-sm leading-snug">
+                                    <strong class="text-indigo-700 mr-1 text-base">3.</strong> 검사 결과는 응답자의 <strong class="text-indigo-800">상태나 상황에 따라 바뀔 수 있음.</strong>
+                                    <p class="text-sm text-gray-600 mt-1 ml-5">기분이나 처한 상황에 따라 응답이 달라져 결과가 절대적이지 않습니다.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 어휘 정리 탭 (4열 5행 그리드) -->
+        <section id="tab-voca" class="tab-content hidden fade-in w-full">
+            <h3 class="text-3xl font-bold mb-4 text-center text-orange-700 border-b-2 border-orange-200 pb-2 inline-block mx-auto flex justify-center">📇 어휘 정리 플래시카드</h3>
+            <p class="text-center text-lg text-gray-600 mb-8">카드를 클릭하면 단어의 <strong class="text-orange-600">뜻과 예시</strong>를 확인할 수 있습니다.</p>
+
+            <div id="flashcard-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-full">
+                <!-- 자바스크립트로 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 4. 형성 평가 탭 -->
+        <section id="tab-quiz" class="tab-content hidden fade-in max-w-4xl mx-auto">
+            <h3 class="text-3xl font-bold mb-8 text-center text-purple-800 border-b-2 border-purple-200 pb-2 inline-block mx-auto flex justify-center">📝 형성 평가</h3>
+            
+            <div class="bg-white p-8 md:p-10 rounded-2xl shadow-md border border-gray-100">
+                
+                <!-- 인적 사항 입력 -->
+                <div id="student-info-section" class="bg-purple-50 p-8 rounded-xl mb-10 border border-purple-200">
+                    <h4 class="text-xl font-bold text-purple-800 mb-6 text-center">평가를 시작하기 전에 인적 사항을 입력해 주세요.</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-lg">
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-2">학년</label>
+                            <input type="number" id="info-grade" min="1" max="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-center">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-2">반</label>
+                            <input type="number" id="info-class" min="1" max="20" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-center">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-2">번호</label>
+                            <input type="number" id="info-num" min="1" max="50" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-center">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-2">이름</label>
+                            <input type="text" id="info-name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-center">
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <button onclick="startQuiz()" id="start-quiz-btn" class="bg-purple-600 text-white px-10 py-3 rounded-xl text-xl font-bold shadow hover:bg-purple-700 transition">평가 시작하기</button>
+                    </div>
+                </div>
+
+                <!-- 문제 영역 -->
+                <form id="quiz-form" class="space-y-12 opacity-50 pointer-events-none transition-opacity duration-300">
+                    
+                    <div class="border-b-2 border-dashed border-gray-300 pb-4 mb-6">
+                        <h4 class="text-2xl font-bold text-gray-800">📌 OX 문제 (1~2)</h4>
+                    </div>
+
+                    <!-- 문제 1 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q1-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">1.</span> 주장하는 글은 자신의 감정을 일정한 형식에 얽매이지 않고 자유롭게 표현하는 글이다.</p>
+                        <div class="flex gap-8 ml-8">
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="q1" value="O" class="w-6 h-6 text-purple-600 mr-3" onchange="checkAnswer(1)"><span class="text-2xl font-bold text-blue-600">O</span></label>
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="q1" value="X" class="w-6 h-6 text-purple-600 mr-3" onchange="checkAnswer(1)"><span class="text-2xl font-bold text-red-600">X</span></label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 주장하는 글은 감정을 자유롭게 쓰는 글(수필 등)이 아니라, 타당한 근거를 들어 논리적으로 서술하여 독자를 설득하는 글입니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 2 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q2-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">2.</span> 주장하는 글의 '본론'에서는 글에서 다룰 문제 상황을 제시하고 독자의 관심을 유발해야 한다.</p>
+                        <div class="flex gap-8 ml-8">
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="q2" value="O" class="w-6 h-6 text-purple-600 mr-3" onchange="checkAnswer(2)"><span class="text-2xl font-bold text-blue-600">O</span></label>
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="q2" value="X" class="w-6 h-6 text-purple-600 mr-3" onchange="checkAnswer(2)"><span class="text-2xl font-bold text-red-600">X</span></label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 본론에서는 주장을 뒷받침하는 구체적이고 타당한 근거를 제시합니다. 문제 상황 제시는 '서론'의 역할입니다.
+                        </div>
+                    </div>
+
+                    <div class="border-b-2 border-dashed border-gray-300 pb-4 mb-6 mt-12">
+                        <h4 class="text-2xl font-bold text-gray-800">📌 단답형 문제 (3~4)</h4>
+                    </div>
+
+                    <!-- 문제 3 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q3-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">3.</span> 어떤 문제와 관련하여 글쓴이가 내세우는 의견을 ( A )(이)라고 하며, 이를 뒷받침하기 위해 제시하는 타당한 까닭이나 자료를 ( B )(이)라고 합니다. 띄어쓰기 없이 A와 B에 들어갈 말을 순서대로 적어주세요. (예: 원인결과)</p>
+                        <div class="ml-8 flex gap-3 items-center">
+                            <input type="text" name="q3" class="w-full md:w-1/2 px-5 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" placeholder="정답을 입력하세요" onkeydown="if(event.key==='Enter') { event.preventDefault(); checkAnswer(3); }">
+                            <button type="button" id="btn-q3" onclick="checkAnswer(3)" class="bg-purple-600 text-white px-5 py-3 rounded-lg font-bold hover:bg-purple-700 whitespace-nowrap transition-colors">채점</button>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 글쓴이의 핵심 의견은 '주장', 그것을 뒷받침하는 자료는 '근거'입니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 4 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q4-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">4.</span> 주장하는 글을 쓸 때, 의미가 확실하지 않은 '이것'한 표현이나 너무 딱 잘라 말하는 단정적인 표현은 피해야 합니다. '이것'에 들어갈 두 글자의 알맞은 말은 무엇일까요?</p>
+                        <div class="ml-8 flex gap-3 items-center">
+                            <input type="text" name="q4" class="w-full md:w-1/2 px-5 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" placeholder="정답을 입력하세요" onkeydown="if(event.key==='Enter') { event.preventDefault(); checkAnswer(4); }">
+                            <button type="button" id="btn-q4" onclick="checkAnswer(4)" class="bg-purple-600 text-white px-5 py-3 rounded-lg font-bold hover:bg-purple-700 whitespace-nowrap transition-colors">채점</button>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 주장을 명료하게 전달하기 위해 '모호한 표현'이나 주관적, 단정적인 표현은 피하는 것이 좋습니다.
+                        </div>
+                    </div>
+
+                    <div class="border-b-2 border-dashed border-gray-300 pb-4 mb-6 mt-12">
+                        <h4 class="text-2xl font-bold text-gray-800">📌 객관식 문제 (5~10)</h4>
+                    </div>
+
+                    <!-- 문제 5 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q5-container">
+                        <div class="flex items-start mb-4">
+                            <span class="font-bold text-purple-600 text-2xl mr-2">5.</span> 
+                            <div class="w-full">
+                                <p class="text-xl font-medium text-gray-800 mb-3 leading-relaxed">다음 지문을 읽고, 위 글의 핵심 주장으로 가장 알맞은 것을 고르세요.</p>
+                                <div class="bg-gray-100 p-5 rounded-xl border border-gray-300 text-lg text-gray-700 leading-relaxed mb-4 font-serif">
+                                    최근 플라스틱 쓰레기로 인한 환경 오염이 심각한 문제로 떠오르고 있다. 우리가 무심코 사용하는 일회용 플라스틱 컵은 썩는 데 500년 이상이 걸린다고 한다. 따라서 우리는 일상생활에서 일회용 플라스틱 컵의 사용을 줄여야 한다. 이를 위해 카페에서는 개인 텀블러를 사용하는 고객에게 할인을 제공하고, 개인은 텀블러를 항상 휴대하는 습관을 길러야 할 것이다.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 ml-8 text-lg">
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q5" value="1" onchange="checkAnswer(5)" class="w-5 h-5 mr-4 text-purple-600">① 플라스틱은 썩는 데 500년 이상이 걸린다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q5" value="2" onchange="checkAnswer(5)" class="w-5 h-5 mr-4 text-purple-600">② 카페에서는 텀블러 할인 혜택을 주어야 한다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q5" value="3" onchange="checkAnswer(5)" class="w-5 h-5 mr-4 text-purple-600">③ 일상생활에서 일회용 플라스틱 컵의 사용을 줄여야 한다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q5" value="4" onchange="checkAnswer(5)" class="w-5 h-5 mr-4 text-purple-600">④ 환경 오염의 가장 큰 원인은 배달 음식이다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q5" value="5" onchange="checkAnswer(5)" class="w-5 h-5 mr-4 text-purple-600">⑤ 플라스틱 쓰레기를 줄이기 위해 새로운 법을 만들어야 한다.</label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 글쓴이는 환경 오염 문제를 제기한 뒤, 일상생활에서 플라스틱 컵 사용을 줄이자는 주장을 명확하게 내세우고 있습니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 6 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q6-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">6.</span> 주장하는 글의 구조 중 '서론'에 들어갈 내용으로 가장 적절한 것은?</p>
+                        <div class="space-y-3 ml-8 text-lg">
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q6" value="1" onchange="checkAnswer(6)" class="w-5 h-5 mr-4 text-purple-600">① 구체적이고 타당한 근거 제시하기</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q6" value="2" onchange="checkAnswer(6)" class="w-5 h-5 mr-4 text-purple-600">② 글의 전체 내용을 요약하기</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q6" value="3" onchange="checkAnswer(6)" class="w-5 h-5 mr-4 text-purple-600">③ 주장을 뒷받침하는 전문가의 의견 인용하기</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q6" value="4" onchange="checkAnswer(6)" class="w-5 h-5 mr-4 text-purple-600">④ 문제 상황을 알리고 명료하게 주장 제시하기</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q6" value="5" onchange="checkAnswer(6)" class="w-5 h-5 mr-4 text-purple-600">⑤ 글쓴이의 주장을 다시 한번 강조하기</label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 서론에서는 독자의 흥미를 유발하며 문제 상황과 주장을 제시합니다. ①, ③은 본론, ②, ⑤는 결론에 해당합니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 7 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q7-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">7.</span> 본문에 나오는 '하나의 성격 유형이 나의 모든 것을 보여 주지는 않는다'라는 글의 핵심 소재는 무엇입니까?</p>
+                        <div class="space-y-3 ml-8 text-lg">
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q7" value="1" onchange="checkAnswer(7)" class="w-5 h-5 mr-4 text-purple-600">① 혈액형별 성격</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q7" value="2" onchange="checkAnswer(7)" class="w-5 h-5 mr-4 text-purple-600">② 성격 유형 검사(엠비티아이)</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q7" value="3" onchange="checkAnswer(7)" class="w-5 h-5 mr-4 text-purple-600">③ 직업 적성 검사</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q7" value="4" onchange="checkAnswer(7)" class="w-5 h-5 mr-4 text-purple-600">④ 별자리 운세</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q7" value="5" onchange="checkAnswer(7)" class="w-5 h-5 mr-4 text-purple-600">⑤ 지능 지수(IQ) 테스트</label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 이 글은 최근 유행하는 MBTI(엠비티아이) 검사를 제재로 삼고 있습니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 8 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q8-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">8.</span> 다음 중 '하나의 성격 유형이...' 글에서 글쓴이의 주장을 뒷받침하는 근거가 <span class="font-bold underline text-red-500">아닌</span> 것은?</p>
+                        <div class="space-y-3 ml-8 text-lg">
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q8" value="1" onchange="checkAnswer(8)" class="w-5 h-5 mr-4 text-purple-600">① 엠비티아이는 '중간'의 성격을 설명하기 어렵다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q8" value="2" onchange="checkAnswer(8)" class="w-5 h-5 mr-4 text-purple-600">② 신뢰도가 떨어지는 자료나 검사가 뒤섞여 있다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q8" value="3" onchange="checkAnswer(8)" class="w-5 h-5 mr-4 text-purple-600">③ 응답자의 기분이나 상황에 따라 결과가 바뀔 수 있다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q8" value="4" onchange="checkAnswer(8)" class="w-5 h-5 mr-4 text-purple-600">④ 엠비티아이는 사람의 성격을 과학적으로 100% 완벽하게 분석해 낸다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q8" value="5" onchange="checkAnswer(8)" class="w-5 h-5 mr-4 text-purple-600">⑤ (1~3번 모두 근거가 맞다)</label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 글쓴이는 엠비티아이 검사의 한계점을 지적하며 100% 완벽하지 않다고 말하고 있습니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 9 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q9-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">9.</span> 주장하는 글을 다 쓰고 점검할 때 고려할 점으로 <span class="font-bold underline text-red-500">알맞지 않은</span> 것은?</p>
+                        <div class="space-y-3 ml-8 text-lg">
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q9" value="1" onchange="checkAnswer(9)" class="w-5 h-5 mr-4 text-purple-600">① 근거가 주장과 연관성이 있는지 확인한다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q9" value="2" onchange="checkAnswer(9)" class="w-5 h-5 mr-4 text-purple-600">② 객관적이고 믿을 만한 근거를 사용했는지 확인한다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q9" value="3" onchange="checkAnswer(9)" class="w-5 h-5 mr-4 text-purple-600">③ 서론, 본론, 결론의 구조가 잘 갖추어졌는지 확인한다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q9" value="4" onchange="checkAnswer(9)" class="w-5 h-5 mr-4 text-purple-600">④ 주장을 명료하게 드러내는 표현을 사용했는지 확인한다.</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q9" value="5" onchange="checkAnswer(9)" class="w-5 h-5 mr-4 text-purple-600">⑤ 독자를 감동시키기 위해 주관적이고 감정적인 표현을 많이 추가한다.</label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 주장하는 글에서는 주관적이고 감정적이거나 모호한 표현은 피해야 합니다.
+                        </div>
+                    </div>
+
+                    <!-- 문제 10 -->
+                    <div class="quiz-item border border-transparent p-4 transition-colors" id="q10-container">
+                        <p class="text-xl font-medium text-gray-800 mb-4 leading-relaxed"><span class="font-bold text-purple-600 text-2xl mr-1">10.</span> '굳게 믿고 의지할 수 있는 정도'를 뜻하는 어휘로 가장 알맞은 것은?</p>
+                        <div class="space-y-3 ml-8 text-lg">
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q10" value="1" onchange="checkAnswer(10)" class="w-5 h-5 mr-4 text-purple-600">① 일관성(一貫性)</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q10" value="2" onchange="checkAnswer(10)" class="w-5 h-5 mr-4 text-purple-600">② 신뢰도(信賴度)</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q10" value="3" onchange="checkAnswer(10)" class="w-5 h-5 mr-4 text-purple-600">③ 타당성(妥當性)</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q10" value="4" onchange="checkAnswer(10)" class="w-5 h-5 mr-4 text-purple-600">④ 한계점(限界點)</label>
+                            <label class="flex items-center cursor-pointer p-2 rounded hover:bg-gray-50"><input type="radio" name="q10" value="5" onchange="checkAnswer(10)" class="w-5 h-5 mr-4 text-purple-600">⑤ 대중적(大衆的)</label>
+                        </div>
+                        <div class="explanation hidden mt-4 ml-8 p-4 bg-gray-50 text-base rounded border border-gray-200">
+                            해설: 정답은 ②번 신뢰도입니다. (예: 신뢰도가 떨어지는 검사)
+                        </div>
+                    </div>
+
+                    <!-- 제출 버튼 (최종 결과 보기) -->
+                    <div class="mt-12 text-center border-t border-gray-200 pt-10">
+                        <button type="button" id="final-result-btn" onclick="showFinalResult()" class="bg-gray-400 cursor-not-allowed text-white text-2xl px-14 py-5 rounded-full font-bold shadow-md transition" disabled>모든 문제를 풀어주세요</button>
+                    </div>
+
+                    <!-- 결과 표시 영역 -->
+                    <div id="quiz-result" class="hidden mt-10 p-8 rounded-xl text-center shadow-md"></div>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 탭 전환 로직 ---
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'text-blue-700', 'bg-emerald-100', 'text-emerald-700', 'bg-orange-100', 'text-orange-700', 'bg-purple-100', 'text-purple-700');
+                btn.classList.add('hover:bg-gray-100', 'text-gray-600');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+
+            const activeBtn = document.getElementById('btn-' + tabId.split('-')[1]);
+            activeBtn.classList.remove('hover:bg-gray-100', 'text-gray-600');
+            
+            if(tabId === 'tab-concept') activeBtn.classList.add('bg-blue-100', 'text-blue-700');
+            if(tabId === 'tab-material') activeBtn.classList.add('bg-emerald-100', 'text-emerald-700');
+            if(tabId === 'tab-voca') activeBtn.classList.add('bg-orange-100', 'text-orange-700');
+            if(tabId === 'tab-quiz') activeBtn.classList.add('bg-purple-100', 'text-purple-700');
+        }
+
+        // --- 플래시카드 로직 ---
+        const vocabList = [
+            { word: "설득(說得)", meaning: "상대편이 이쪽 편의 이야기를 따르도록 여러 가지로 깨우쳐 말함.", example: "친구를 설득하여 함께 영화를 보러 갔다." },
+            { word: "덧붙이다", meaning: "군더더기로 딸리게 하다.", example: "선생님의 말씀에 내 의견을 덧붙였다." },
+            { word: "수집(收集)하다", meaning: "거두어 모으다.", example: "발표를 위해 관련 자료를 수집했다." },
+            { word: "근거(根據)", meaning: "어떤 일이나 판단, 주장 등이 나오게 된 바탕이나 까닭.", example: "네 주장을 뒷받침할 명확한 근거를 제시해라." },
+            { word: "명료(明瞭)하다", meaning: "뚜렷하고 분명하다.", example: "그의 설명은 아주 명료해서 이해하기 쉬웠다." },
+            { word: "적절(適切)하다", meaning: "꼭 알맞다.", example: "상황에 적절한 대처 방안이 필요하다." },
+            { word: "뒷받침하다", meaning: "뒤에서 지지하고 도와주다.", example: "여러 통계 자료가 그의 주장을 뒷받침하고 있다." },
+            { word: "화제(話題)", meaning: "이야기할 만한 재료나 소재. 이야깃거리.", example: "최근 환경 문제가 사람들의 주요 화제로 떠올랐다." },
+            { word: "즉흥적(即興的)", meaning: "그 자리에서 일어나는 감흥이나 기분에 따라 하는 것.", example: "우리는 계획 없이 즉흥적인 여행을 떠났다." },
+            { word: "무관(無關)하다", meaning: "관계나 상관이 없다.", example: "이 사건은 나와 전혀 무관한 일이다." },
+            { word: "용모(容貌)", meaning: "사람의 얼굴 모양.", example: "단정한 용모는 사람들에게 좋은 첫인상을 준다." },
+            { word: "규정(規定)하다", meaning: "양이나 범위 등을 제한하여 정하다.", example: "법에서는 이 행위를 범죄로 규정하고 있다." },
+            { word: "긴밀(緊密)하다", meaning: "서로의 관계가 매우 가까워 빈틈이 없다.", example: "두 국가는 경제적으로 긴밀한 관계를 맺고 있다." },
+            { word: "한계점(限界點)", meaning: "능력이나 책임 등이 더 이상 미치지 못하는 막다른 지점.", example: "이 기술은 아직 널리 쓰이기엔 몇 가지 한계점이 있다." },
+            { word: "대중적(大衆的)", meaning: "수많은 사람의 무리를 중심으로 한 것.", example: "그 가수의 노래는 매우 대중적이라서 인기가 높다." },
+            { word: "신뢰도(信賴度)", meaning: "굳게 믿고 의지할 수 있는 정도.", example: "정확한 자료 조사를 통해 글의 신뢰도를 높여야 한다." },
+            { word: "지적(指摘)하다", meaning: "허물 등을 드러내어 폭로하다.", example: "전문가들은 이 정책의 문제점을 따끔하게 지적했다." },
+            { word: "고유(固有)", meaning: "본래부터 가지고 있는 특유한 것.", example: "한복은 우리나라 고유의 전통 의상이다." },
+            { word: "일관성(一貫性)", meaning: "방법이나 태도 등이 한결같은 성질.", example: "그의 주장은 일관성이 없어 믿기 어렵다." },
+            { word: "타당(妥當)하다", meaning: "일의 이치로 보아 옳다.", example: "네가 제시한 해결책은 이 상황에서 가장 타당하다." }
+        ];
+
+        function renderFlashcards() {
+            const grid = document.getElementById('flashcard-grid');
+            let html = '';
+            
+            vocabList.forEach((item, index) => {
+                html += `
+                    <div class="relative perspective-1000 h-56 cursor-pointer group" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+                        <div class="card-inner w-full h-full relative transform-style-3d shadow-md hover:shadow-lg transition-shadow rounded-2xl">
+                            <!-- 앞면 (단어) -->
+                            <div class="absolute w-full h-full backface-hidden bg-white border-2 border-orange-200 rounded-2xl flex flex-col items-center justify-center p-4">
+                                <div class="text-xs text-orange-500 font-bold absolute top-3 left-4">${index + 1}</div>
+                                <h2 class="text-2xl font-extrabold text-gray-800 text-center break-keep">${item.word}</h2>
+                                <span class="text-xs text-gray-400 absolute bottom-4"><svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>클릭</span>
+                            </div>
+                            <!-- 뒷면 (뜻과 예시) -->
+                            <div class="absolute w-full h-full backface-hidden flip-card-back bg-orange-50 border-2 border-orange-300 rounded-2xl flex flex-col items-center justify-center p-4 text-center shadow-inner overflow-hidden">
+                                <h3 class="text-sm font-bold text-gray-800 leading-snug mb-3 break-keep">${item.meaning}</h3>
+                                <div class="w-full bg-white p-2 rounded-lg border border-orange-200 shadow-sm">
+                                    <span class="block text-xs font-bold text-orange-600 mb-1">예시</span>
+                                    <p class="text-xs text-gray-700 italic break-keep leading-tight">"${item.example}"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        renderFlashcards();
+
+        // --- 형성 평가 로직 (즉시 채점 시스템) ---
+        const answers = {
+            q1: "X", q2: "X", q3: "주장근거", q4: "모호", q5: "3", 
+            q6: "4", q7: "2", q8: "4", q9: "5", q10: "2"
+        };
+        
+        let answeredQuestions = {};
+        let userAnswers = {};
+        let userCorrectness = {};
+        let totalScore = 0;
+
+        function startQuiz() {
+            const grade = document.getElementById('info-grade').value;
+            const cls = document.getElementById('info-class').value;
+            const num = document.getElementById('info-num').value;
+            const name = document.getElementById('info-name').value;
+
+            if(!grade || !cls || !num || !name.trim()) {
+                alert("학년, 반, 번호, 이름을 모두 입력해 주세요!");
+                return;
+            }
+
+            document.getElementById('info-grade').disabled = true;
+            document.getElementById('info-class').disabled = true;
+            document.getElementById('info-num').disabled = true;
+            document.getElementById('info-name').disabled = true;
+            
+            const startBtn = document.getElementById('start-quiz-btn');
+            startBtn.innerText = "평가 진행 중...";
+            startBtn.disabled = true;
+            startBtn.classList.replace('bg-purple-600', 'bg-gray-400');
+
+            document.getElementById('quiz-form').classList.remove('opacity-50', 'pointer-events-none');
+            window.scrollBy({ top: 200, behavior: 'smooth' });
+        }
+
+        function checkAnswer(qNum) {
+            // 이미 풀었으면 스킵
+            if(answeredQuestions[qNum]) return;
+
+            const container = document.getElementById(`q${qNum}-container`);
+            const explanation = container.querySelector('.explanation');
+            const inputs = document.querySelectorAll(`input[name="q${qNum}"]`);
+            let userAnswer = "";
+
+            // 단답형인 경우 (input text)
+            if (inputs[0].type === 'text') {
+                userAnswer = inputs[0].value.trim().replace(/\s+/g, '');
+                if (!userAnswer) {
+                    alert("정답을 입력해 주세요.");
+                    return;
+                }
+                inputs[0].disabled = true; // 비활성화
+                const btn = document.getElementById(`btn-q${qNum}`);
+                if(btn) btn.style.display = 'none'; // 버튼 숨기기
+            } 
+            // 객관식, OX인 경우 (input radio)
+            else {
+                const checkedEl = document.querySelector(`input[name="q${qNum}"]:checked`);
+                if (!checkedEl) return;
+                userAnswer = checkedEl.value;
+                // 모든 라디오 버튼 비활성화
+                inputs.forEach(r => r.disabled = true);
+            }
+
+            // 정답 확인 로직
+            answeredQuestions[qNum] = true;
+            const isCorrect = (userAnswer === answers[`q${qNum}`]);
+
+            // 구글 시트 전송을 위한 응답 기록 저장
+            userAnswers[qNum] = userAnswer;
+            userCorrectness[qNum] = isCorrect ? 'O' : 'X';
+
+            if (isCorrect) {
+                totalScore += 10;
+                container.classList.add('bg-green-50', 'rounded-xl', 'border-2', 'border-green-300');
+                explanation.innerHTML = `<span class="text-green-600 font-bold text-lg mb-2 block">⭕ 정답입니다!</span>` + explanation.innerHTML;
+            } else {
+                container.classList.add('bg-red-50', 'rounded-xl', 'border-2', 'border-red-300');
+                explanation.innerHTML = `<span class="text-red-600 font-bold text-lg mb-2 block">❌ 오답입니다.</span>` + explanation.innerHTML;
+            }
+
+            // 해설 보여주기
+            explanation.classList.remove('hidden');
+
+            checkAllCompleted();
+        }
+
+        function checkAllCompleted() {
+            const answeredCount = Object.keys(answeredQuestions).length;
+            if (answeredCount === 10) {
+                const finalBtn = document.getElementById('final-result-btn');
+                finalBtn.disabled = false;
+                finalBtn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                finalBtn.classList.add('bg-blue-600', 'hover:bg-blue-700', 'cursor-pointer', 'transform', 'hover:-translate-y-1', 'shadow-lg');
+                finalBtn.innerText = "최종 점수 확인하기";
+            }
+        }
+
+        function showFinalResult() {
+            const grade = document.getElementById('info-grade').value;
+            const cls = document.getElementById('info-class').value;
+            const num = document.getElementById('info-num').value;
+            const name = document.getElementById('info-name').value;
+            const studentInfo = `${grade}학년 ${cls}반 ${num}번 ${name} 학생`;
+            
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            
+            let message = "";
+            if(totalScore === 100) message = "🎉 완벽해요! 모든 내용을 잘 이해하고 있습니다.";
+            else if(totalScore >= 80) message = "👍 훌륭합니다! 조금만 더 복습하면 완벽해질 거예요.";
+            else if(totalScore >= 60) message = "😊 잘했습니다. 틀린 문제의 해설을 꼭 확인해 보세요.";
+            else message = "💪 개념 정리 탭을 다시 한번 꼼꼼히 읽어보는 것을 추천해요!";
+
+            resultDiv.innerHTML = `
+                <h3 class="text-3xl font-bold text-gray-800 mb-4">${studentInfo}의 최종 점수</h3>
+                <div class="text-6xl font-extrabold text-blue-600 mb-6">${totalScore} <span class="text-3xl text-gray-500">/ 100 점</span></div>
+                <p class="text-xl text-gray-700">${message}</p>
+            `;
+            
+            if(totalScore >= 80) resultDiv.classList.add('bg-blue-100', 'border-2', 'border-blue-400');
+            else if(totalScore >= 50) resultDiv.classList.add('bg-green-100', 'border-2', 'border-green-400');
+            else resultDiv.classList.add('bg-orange-100', 'border-2', 'border-orange-400');
+
+            const finalBtn = document.getElementById('final-result-btn');
+            finalBtn.disabled = true;
+            finalBtn.innerText = "결과 확인 완료";
+            finalBtn.classList.replace('bg-blue-600', 'bg-gray-500');
+            finalBtn.classList.replace('hover:bg-blue-700', 'hover:bg-gray-500');
+            finalBtn.classList.remove('hover:-translate-y-1', 'cursor-pointer');
+
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // 구글 시트로 데이터 전송 (google.script.run 활용)
+            const record = [grade, cls, num, name, totalScore];
+            for(let i = 1; i <= 10; i++) {
+                record.push(userAnswers[i] || "");
+                record.push(userCorrectness[i] || "X");
+            }
+
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function() {
+                        console.log("구글 시트에 성공적으로 저장되었습니다.");
+                    })
+                    .withFailureHandler(function(error) {
+                        console.error("구글 시트 저장 실패:", error);
+                    })
+                    .saveQuizResult(record); // Apps Script의 Code.gs 파일에 saveQuizResult(data) 함수가 필요합니다.
+            } else {
+                console.log("GAS(구글 앱스 스크립트) 환경이 아닙니다. 수집된 데이터 배열: ", record);
+            }
+        }
+    </script>
+</body>
+</html>
